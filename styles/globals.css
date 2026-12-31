@@ -1,0 +1,188 @@
+@import "tailwindcss";
+
+@theme {
+  --color-night: #0d0d12;
+  --color-dusk: #171720;
+  --color-card: #20202b;
+  --color-blush: #e9a6b7;
+  --color-gold: #d8b46a;
+  --color-ink: #2a1019;
+  --color-muted: #aaaab8;
+  --color-line: #333340;
+  /* Form outlines need 3:1 against the surface, which the decorative line lacks. */
+  --color-outline: #6b6b7c;
+  --color-danger: #ff9d9d;
+  /* Chart marks. Checked together for contrast and colour blindness on the panel colour. */
+  --color-chart-websites: #d06a86;
+  --color-chart-users: #b0852f;
+
+  --radius-panel: 1.25rem;
+  --shadow-panel: 0 24px 60px -24px rgb(0 0 0 / 0.7);
+}
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-playfair), ui-serif, Georgia, serif;
+  --font-script: var(--font-great-vibes), cursive;
+}
+
+/* Colors and fonts of the birthday theme in use. Set by themeVariables() in theme-style.ts. */
+@theme inline {
+  --color-t-bg: var(--t-bg);
+  --color-t-surface: var(--t-surface);
+  --color-t-primary: var(--t-primary);
+  --color-t-secondary: var(--t-secondary);
+  --color-t-on-primary: var(--t-on-primary);
+  --color-t-text: var(--t-text);
+  --color-t-muted: var(--t-muted);
+  --color-t-border: var(--t-border);
+  --font-t-heading: var(--t-heading);
+  --font-t-body: var(--t-body);
+  --font-t-script: var(--t-script);
+  --radius-theme: var(--t-radius);
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background:
+      radial-gradient(56rem 34rem at 12% -8rem, rgb(233 166 183 / 0.13), transparent 70%) no-repeat,
+      radial-gradient(48rem 30rem at 96% -4rem, rgb(216 180 106 / 0.1), transparent 70%) no-repeat,
+      var(--color-night);
+  }
+
+  body {
+    color: #fff;
+    font-family: var(--font-sans);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-blush);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--color-blush);
+    color: var(--color-ink);
+  }
+}
+
+/* Decoration motion. Only transform and opacity move, so it stays off the main thread. */
+@keyframes decor-drift {
+  50% {
+    transform: translate3d(8px, -16px, 0) rotate(12deg);
+  }
+}
+@keyframes decor-shimmer {
+  50% {
+    opacity: 0.25;
+    transform: scale(0.85);
+  }
+}
+@keyframes decor-twinkle {
+  50% {
+    opacity: 0.2;
+  }
+}
+@keyframes decor-fall {
+  from {
+    transform: translate3d(0, -40px, 0) rotate(0);
+    opacity: 0;
+  }
+  20%,
+  80% {
+    opacity: 1;
+  }
+  to {
+    transform: translate3d(24px, 90px, 0) rotate(200deg);
+    opacity: 0;
+  }
+}
+@keyframes decor-rise {
+  50% {
+    transform: translate3d(4px, -26px, 0) rotate(-4deg);
+  }
+}
+@keyframes decor-float {
+  50% {
+    transform: translate3d(0, -12px, 0) scale(1.08);
+  }
+}
+@keyframes decor-pulse {
+  50% {
+    opacity: 0.45;
+  }
+}
+@keyframes decor-bounce {
+  50% {
+    transform: translate3d(0, -14px, 0) rotate(40deg);
+  }
+}
+
+/* Birthday page pieces */
+@keyframes flame {
+  0%,
+  100% {
+    transform: scale(1, 1) skewX(0deg);
+  }
+  25% {
+    transform: scale(0.94, 1.07) skewX(3deg);
+  }
+  50% {
+    transform: scale(1.05, 0.95) skewX(-2deg);
+  }
+  75% {
+    transform: scale(0.97, 1.04) skewX(-4deg);
+  }
+}
+@keyframes flame-blown {
+  0%,
+  100% {
+    transform: skewX(-38deg) scale(0.8, 0.72);
+  }
+  50% {
+    transform: skewX(-52deg) scale(0.68, 0.6);
+  }
+}
+@keyframes smoke {
+  from {
+    opacity: 0.7;
+    transform: translateY(0) scaleX(0.6);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-34px) scaleX(1.8);
+  }
+}
+@keyframes equalizer {
+  50% {
+    transform: scaleY(0.3);
+  }
+}
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
